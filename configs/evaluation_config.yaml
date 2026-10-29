@@ -1,0 +1,64 @@
+# ============================================================
+# Evaluation Configuration
+# ============================================================
+
+evaluation:
+  # Per-dimension metrics to compute
+  metrics:
+    regression:
+      - mae
+      - rmse
+      - pearson_r
+      - spearman_rho
+    classification:  # If dimensions are ordinal
+      - quadratic_weighted_kappa
+
+  # Fairness evaluation (O3)
+  fairness:
+    group_attribute: "first_language"
+    metrics:
+      - group_mae
+      - group_rmse
+      - error_difference
+      - error_ratio
+    min_group_size: 30
+    confidence_level: 0.95
+    bootstrap_samples: 1000
+
+  # Calibration
+  calibration:
+    num_bins: 10
+    method: "isotonic"
+
+  # Negative tests
+  negative_tests:
+    nt1_holistic_only:
+      enabled: true
+      description: "Verify holistic-only output is rejected"
+    nt2_language_bias:
+      enabled: true
+      description: "Detect first-language scoring bias"
+      max_group_mae_difference: 0.5
+    nt3_dimension_collapse:
+      enabled: true
+      description: "Detect if dimensions collapse into one signal"
+      correlation_threshold: 0.95
+    nt4_resource_envelope:
+      enabled: true
+      description: "Verify latency/memory/cost within envelope"
+    nt5_drift_detection:
+      enabled: true
+      description: "Detect model/data drift"
+      distribution_test: "kolmogorov_smirnov"
+      p_value_threshold: 0.05
+
+  # Acceptance criteria
+  acceptance:
+    ac1_representative:
+      description: "Submit essay, receive per-dimension scores + feedback"
+    ac2_boundary:
+      description: "Handle empty, too-short, invalid essays gracefully"
+    ac3_independent:
+      description: "Reproducible from documentation by external evaluator"
+    ac4_resource_envelope:
+      description: "System operates within documented resource limits"
