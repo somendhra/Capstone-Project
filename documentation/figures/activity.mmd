@@ -1,0 +1,17 @@
+flowchart TD
+    Start((Start)) --> Auth[Authenticate]
+    Auth --> Submit[Enter essay text]
+    Submit --> Clean[Normalize text and count tokens]
+    Clean --> Valid{Valid length and non-empty?}
+    Valid -- No --> Reject[Return 422 validation error]
+    Reject --> End((End))
+    Valid -- Yes --> Store[Store essay]
+    Store --> Create[Create processing assessment]
+    Create --> Score[Generate four prototype scores]
+    Score --> Check{Scores in configured range?}
+    Check -- No --> Fail[Mark assessment failed and return error]
+    Check -- Yes --> Warn[Record low-confidence/collapse warnings if applicable]
+    Warn --> Generate[Generate one score-band feedback item per dimension]
+    Generate --> Save[Persist results; mark completed]
+    Save --> Show[Return result to frontend]
+    Show --> End

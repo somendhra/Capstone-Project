@@ -1,0 +1,30 @@
+sequenceDiagram
+    actor Learner
+    participant UI as React UI / useAssessment
+    participant API as FastAPI
+    participant ES as EssayService
+    participant AS as AssessmentService
+    participant DB as SQLAlchemy database
+    participant Domain as Preprocessor / scorer / validator / feedback
+    Learner->>UI: Submit title and essay
+    UI->>API: POST /api/v1/essays/
+    API->>ES: submit_essay(request, user_id)
+    ES->>Domain: preprocess(content)
+    Domain-->>ES: cleaned text, counts, validity
+    ES->>DB: insert essay
+    DB-->>ES: essay response
+    ES-->>UI: essay ID
+    UI->>API: POST /api/v1/assessments/ {essay_id}
+    API->>AS: assess_essay(essay_id, user_id)
+    AS->>DB: retrieve essay; create assessment
+    AS->>Domain: score, validate, generate templates
+    Domain-->>AS: four scores and feedback entries
+    AS->>DB: persist scores, feedback, completion status
+    DB-->>AS: assessment details
+    AS-->>API: assessment response
+    API-->>UI: scores and assessment ID
+    UI->>API: GET feedback for assessment
+    API->>DB: retrieve feedback
+    DB-->>API: grouped feedback rows
+    API-->>UI: strengths and improvements
+    UI-->>Learner: Render prototype result

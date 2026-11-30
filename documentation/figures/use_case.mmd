@@ -1,0 +1,20 @@
+flowchart LR
+    Learner((Learner))
+    Teacher((Teacher))
+    Admin((Admin))
+    Register[Register / sign in]
+    Submit[Submit essay]
+    Review[View own assessment and history]
+    TeacherReview[Review learner essays]
+    Status[View system status]
+    Experiments[View experiment registry]
+    Fairness[View fairness report]
+    Learner --> Register
+    Learner --> Submit
+    Learner --> Review
+    Teacher --> Register
+    Teacher --> TeacherReview
+    Admin --> Register
+    Admin --> Status
+    Admin --> Experiments
+    Admin --> Fairness

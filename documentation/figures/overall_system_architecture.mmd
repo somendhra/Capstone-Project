@@ -1,0 +1,19 @@
+flowchart TD
+    U[Browser users: learner, teacher, admin]
+    FE[React and TypeScript SPA]
+    V[Vite development server / API proxy]
+    API[FastAPI routes under /api/v1]
+    AUTH[JWT and role dependencies]
+    SVC[Application services]
+    PRE[Text preprocessor]
+    SCORE[Prototype heuristic scorer: four traits, 1-6]
+    VAL[Dimension validator]
+    FB[Feedback templates]
+    REPO[Repositories and SQLAlchemy models]
+    DB[(SQLite default / configured MySQL)]
+    U --> FE --> V --> API
+    API --> AUTH --> SVC
+    SVC --> PRE --> SCORE --> VAL --> FB
+    SVC --> REPO --> DB
+    FB --> SVC
+    SVC --> API --> V --> FE --> U

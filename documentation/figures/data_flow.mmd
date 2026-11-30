@@ -1,0 +1,21 @@
+flowchart LR
+    User[User-authored title and essay]
+    UI[React EssayInput]
+    API[FastAPI essay route]
+    Prep[TextPreprocessor]
+    EssayDB[(essays table)]
+    AssessAPI[FastAPI assessment route]
+    Scorer[PrototypeScorer]
+    Validator[DimensionValidator]
+    ScoreDB[(assessments and dimension_scores)]
+    Feedback[FeedbackGenerator]
+    FeedbackDB[(feedback_items)]
+    Result[Assessment response / result UI]
+    User --> UI --> API --> Prep
+    Prep -->|valid| EssayDB
+    Prep -->|invalid: error response| UI
+    EssayDB --> AssessAPI --> Scorer --> Validator --> ScoreDB
+    Validator --> Feedback --> FeedbackDB
+    ScoreDB --> Result
+    FeedbackDB --> Result
+    Result --> UI

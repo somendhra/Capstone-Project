@@ -1,0 +1,16 @@
+flowchart TD
+    A[Open application] --> B{Authenticated?}
+    B -- No --> C[Register or sign in]
+    C --> D[Submit essay]
+    B -- Yes --> D
+    D --> E[POST essay]
+    E --> F[Normalize Unicode and whitespace]
+    F --> G{10 to 10000 words?}
+    G -- No --> H[Return validation error]
+    G -- Yes --> I[Persist essay]
+    I --> J[Request synchronous assessment]
+    J --> K[Compute four heuristic proxies]
+    K --> L[Validate score ranges and confidence]
+    L --> M[Persist scores and template feedback]
+    M --> N[Display score cards and feedback]
+    N --> O[View history or submit another essay]

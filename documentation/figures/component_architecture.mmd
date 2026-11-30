@@ -1,0 +1,33 @@
+flowchart TB
+    subgraph Frontend
+        App[App and Router]
+        Auth[AuthContext and route guards]
+        Pages[Welcome, learner, teacher and admin pages]
+        Hooks[useAuth and useAssessment]
+        Client[Axios services]
+        UI[Reusable components and Recharts radar]
+        App --> Auth
+        App --> Pages
+        Pages --> Hooks
+        Pages --> UI
+        Hooks --> Client
+        Client --> UI
+    end
+    subgraph Backend
+        Routes[FastAPI route modules]
+        Security[JWT and role dependencies]
+        Services[Application services]
+        Domain[Preprocessor, heuristic scorer, validator, feedback]
+        Repositories[Repositories]
+        Models[SQLAlchemy ORM models]
+        Routes --> Security
+        Routes --> Services
+        Services --> Domain
+        Services --> Repositories
+        Repositories --> Models
+    end
+    subgraph Persistence
+        DB[(SQLite default / MySQL option)]
+    end
+    Client -->|HTTP /api/v1 via Vite| Routes
+    Models --> DB
